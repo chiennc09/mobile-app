@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    tools:context=".Main3x3">
+
+    <!-- Back Button -->
+
+    <!-- Game Title -->
+
+    <ImageView
+        android:id="@+id/btnBackGame"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/button_background"
+        android:contentDescription="Back"
+        android:src="@drawable/ic_back3"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnRestart"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/button_background"
+        android:contentDescription="restart"
+        android:src="@drawable/ic_return3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!-- Player Turn Indicator -->
+
+    <!-- Game Board Container (Square Frame) -->
+
+    <TextView
+        android:id="@+id/gameTitle"
+        style="@style/TitleTextStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Tic Tac Toe"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/scoreLayout"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gameTitle">
+
+        <!-- User Score Box -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/button_primary_selector"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="User icon"
+                    android:src="@drawable/ic_user" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvUser"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Player 1 : X"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvUserScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Score : 0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Robot Score Box -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_primary_selector"
+            android:elevation="4dp"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Player 2 icon"
+                    android:src="@drawable/ic_user" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvRobot"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Player 2 : O"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRobotScore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Score : 0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Xóa remainingLayout cũ -->
+
+    <LinearLayout
+        android:id="@+id/remainingLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/scoreLayout">
+
+        <!-- Quân còn lại của Player 1 (X) bên trái -->
+        <LinearLayout
+            android:id="@+id/remainingXLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/x_large"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/x_background"
+                android:src="@drawable/x_large" />
+
+            <TextView
+                android:id="@+id/tvXLargeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/x_medium"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/x_background"
+                android:src="@drawable/x_medium" />
+
+            <TextView
+                android:id="@+id/tvXMediumCount"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/x_small"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/x_background"
+                android:src="@drawable/x_small" />
+
+            <TextView
+                android:id="@+id/tvXSmallCount"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Quân còn lại của Player 2 (O) bên phải -->
+        <LinearLayout
+            android:id="@+id/remainingOLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical">
+
+            <TextView
+                android:id="@+id/tvOSmallCount"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:id="@+id/o_small"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/o_background"
+                android:src="@drawable/o_small" />
+
+            <TextView
+                android:id="@+id/tvOMediumCount"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/o_medium"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/o_background"
+                android:src="@drawable/o_medium" />
+
+            <TextView
+                android:id="@+id/tvOLargeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="2dp"
+                android:gravity="center_vertical"
+                android:textColor="#000000"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/o_large"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="0dp"
+                android:background="@drawable/o_background"
+                android:src="@drawable/o_large" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Đặt gameBoardContainer xuống dưới remainingLayout -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/gameBoardContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        app:cardBackgroundColor="#FFF3E1"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/remainingLayout">
+
+        <GridLayout
+            android:id="@+id/gameGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/game_cell_selector"
+            android:columnCount="3"
+            android:rowCount="3"
+            android:padding="8dp">
+
+            <ImageView
+                android:id="@+id/cell_0_0"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 0 0"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+
+            <ImageView
+                android:id="@+id/cell_0_1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 0 1"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_0_2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 0 2"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_1_0"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 1 0"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_1_1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 1 1"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_1_2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 1 2"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_2_0"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 2 0"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_2_1"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 2 1"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+
+            <ImageView
+                android:id="@+id/cell_2_2"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_rowWeight="1"
+                android:layout_columnWeight="1"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_secondary_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Ô 2 2"
+                android:adjustViewBounds="true"
+                android:scaleType="centerInside"/>
+        </GridLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/turn"
+        style="@style/RoundTextStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Your's turn"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/gameBoardContainer" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:text="FIBONACCI OPTIMIZATION DEMO"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_gravity="center"
+            android:layout_marginBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <EditText
+            android:id="@+id/edtInputN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:hint="Nhập n (ví dụ: 30 hoặc 1000)"
+            android:text="30" />
+
+        <Button android:id="@+id/btnCase1" android:text="1. Đệ quy cơ bản (O(2^n))" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase1Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase2" android:text="2. Đệ quy có Loop (Tối ưu nhẹ)" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase2Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase3" android:text="3. Vòng lặp (Basic Iterative)" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase3Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase4" android:text="4. Vòng lặp (Bit Optimized)" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase4Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase5" android:text="5. Vòng lặp BigInteger" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase5Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase6" android:text="6. Đệ quy Fast Doubling" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase6Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+
+        <Button android:id="@+id/btnCase7" android:text="7. Fast Doubling + Cache" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAllCaps="false"/>
+        <TextView android:id="@+id/tvCase7Result" android:text="Kết quả..." android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20dp"/>
+
+    </LinearLayout>
+</ScrollView>

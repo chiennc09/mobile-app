@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <!-- Primary Colors -->
+        <color name="primary_background">#F5E6B3</color>
+        <color name="primary_text">#2F4F4F</color>
+        <color name="secondary_text">#4A4A4A</color>
+
+        <!-- Button Colors -->
+        <color name="button_primary">#CD853F</color>
+        <color name="button_primary_pressed">#D2691E</color>
+        <color name="button_secondary">#DEB887</color>
+        <color name="button_secondary_pressed">#D2B48C</color>
+        <color name="button_text">#FFFFFF</color>
+
+        <!-- Accent Colors -->
+        <color name="accent_orange">#FF8C69</color>
+        <color name="accent_red">#CD5C5C</color>
+        <color name="accent_yellow">#F0E68C</color>
+
+        <!-- Text Colors -->
+        <color name="title_text">#2F4F4F</color>
+        <color name="copyright_text">#A0522D</color>
+        <color name="link_text">#CD853F</color>
+
+        <!-- Transparent -->
+        <color name="transparent">#00000000</color>
+
+        <!-- Standard colors -->
+        <color name="white">#FFFFFF</color>
+        <color name="black">#000000</color>
+        <color name="player_x_color">#FF3366CC</color> <color name="player_o_color">#FFD32F2F</color>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/txt"
+        android:padding="8dp"
+        android:text="Demo Cache"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Switch
+        android:id="@+id/switchCache"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bật cache ảnh (LruCache)" />
+
+    <TextView
+        android:id="@+id/txtCacheInfo"
+        android:padding="8dp"
+        android:text="Thống kê thời gian tải sẽ hiện tại đây"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerImages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

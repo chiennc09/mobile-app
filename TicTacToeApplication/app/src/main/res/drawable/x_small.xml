@@ -1,0 +1,26 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Gạch chéo trái qua phải -->
+    <item>
+        <rotate
+            android:fromDegrees="45"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="rectangle">
+                <size android:width="6dp" android:height="30dp"/>
+                <solid android:color="@color/player_x_color"/>
+            </shape>
+        </rotate>
+    </item>
+    <!-- Gạch chéo phải qua trái -->
+    <item>
+        <rotate
+            android:fromDegrees="-45"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="rectangle">
+                <size android:width="6dp" android:height="30dp"/>
+                <solid android:color="@color/player_x_color"/>
+            </shape>
+        </rotate>
+    </item>
+</layer-list>

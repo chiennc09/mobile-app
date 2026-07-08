@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:text="Code Optimization Demo"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Button
+        android:id="@+id/btnCommentTraversal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Demo 1: Duyệt cây comment (Đệ quy vs Lặp)" />
+
+    <Button
+        android:id="@+id/btnBitmapOptimization"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Demo 2: Tối ưu Bitmap"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/btnImageCache"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Demo 3: Cache danh sách ảnh"
+        android:layout_marginTop="16dp" />
+
+</LinearLayout>
